@@ -375,6 +375,8 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     ".service-row",
     ".process-step",
     ".work-card",
+    ".faq-side",
+    ".faq-item",
     ".about-why",
     ".about-card",
     ".info-card",
@@ -459,6 +461,41 @@ if (form) {
 
     window.open(url, "_blank");
     form.reset();
+  });
+}
+
+// ---------- FOOTER EXTRAS (live Thika time + back to top, every page) ----------
+const footerBottom = document.querySelector(".footer-bottom");
+
+if (footerBottom) {
+  const meta = document.createElement("div");
+  meta.className = "footer-meta";
+  meta.innerHTML =
+    '<span class="footer-time">Thika, Kenya &middot; <strong id="local-time">--:--:--</strong> (UTC+3)</span>' +
+    '<a href="#" class="back-to-top">Back to top &uarr;</a>';
+  footerBottom.appendChild(meta);
+
+  // Clock that always shows East Africa Time, wherever the visitor is
+  const timeElement = document.getElementById("local-time");
+  const timeFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Nairobi",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  });
+
+  function updateTime() {
+    timeElement.textContent = timeFormat.format(new Date());
+  }
+
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // Smooth scroll to the top
+  meta.querySelector(".back-to-top").addEventListener("click", function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 }
 

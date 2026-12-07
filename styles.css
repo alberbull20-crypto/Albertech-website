@@ -1023,6 +1023,105 @@ button.btn {
   font-size: 0.88rem;
 }
 
+/* ---------- FAQ (accordion) ---------- */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.faq-side {
+  position: sticky;
+  top: 110px;
+}
+
+.faq-side .section-subtitle {
+  margin-bottom: 28px;
+}
+
+.faq-list {
+  border-top: 1px solid rgba(201, 169, 97, 0.3);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(201, 169, 97, 0.3);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cream);
+  transition: color 0.3s;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  color: var(--gold-light);
+}
+
+.faq-item summary:focus-visible {
+  outline: 1px dashed var(--gold);
+  outline-offset: 4px;
+}
+
+/* The round + / minus button */
+.faq-item summary::after {
+  content: "+";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(201, 169, 97, 0.5);
+  border-radius: 50%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--gold);
+  transition: background 0.3s;
+}
+
+.faq-item[open] summary::after {
+  content: "\2212";
+  background: rgba(201, 169, 97, 0.15);
+}
+
+.faq-item p {
+  padding: 0 54px 26px 0;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item[open] p {
+    animation: faq-open 0.35s ease;
+  }
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- ABOUT ---------- */
 .about-layout {
   display: grid;
@@ -1319,11 +1418,51 @@ a.info-card:hover {
   color: var(--gold);
 }
 
+/* Bottom bar: copyright on the left, local time and back to top on the right */
 .footer-bottom {
-  text-align: center;
-  padding: 20px 0;
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  padding: 22px 0;
   border-top: 1px solid rgba(201, 169, 97, 0.15);
   font-size: 0.82rem;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+}
+
+.footer-time {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+
+.footer-time strong {
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.back-to-top {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.3s;
+}
+
+.back-to-top:hover {
+  color: var(--gold-light);
 }
 
 /* =========================================================
@@ -1471,6 +1610,24 @@ a.info-card:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* FAQ stacks: intro on top, questions underneath */
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-side {
+    position: static;
+  }
+
+  .faq-item summary {
+    font-size: 1.4rem;
+  }
+
+  .faq-item p {
+    padding-right: 0;
+  }
+
   .about-layout,
   .contact-layout {
     grid-template-columns: 1fr;
@@ -1487,6 +1644,15 @@ a.info-card:hover {
 
   .footer-brand {
     grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-meta {
+    justify-content: center;
   }
 }
 
