@@ -26,7 +26,7 @@ window.addEventListener("resize", function () {
   }
 });
 
-// ---------- LIVE CODE (hero decoration) ----------
+// ---------- LIVE CODE (hero decoration, Home page only) ----------
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 1) Falling code characters on a canvas
@@ -157,7 +157,7 @@ function typeCode(element, lines) {
 
 Object.keys(codeSnippets).forEach(function (id, index) {
   const element = document.getElementById(id);
-  if (!element) return;
+  if (!element) return; // not on this page
 
   if (reduceMotion) {
     // No animation: just show the full code
@@ -170,32 +170,301 @@ Object.keys(codeSnippets).forEach(function (id, index) {
   }
 });
 
-// ---------- CONTACT FORM -> WHATSAPP ----------
+// ---------- WORK SHOWCASE CAROUSEL (Work page only) ----------
+const stage = document.getElementById("showcase");
+
+if (stage) {
+  const slides = Array.from(stage.querySelectorAll(".slide"));
+  const prevBtn = stage.querySelector(".carousel-btn.prev");
+  const nextBtn = stage.querySelector(".carousel-btn.next");
+  const phone = document.getElementById("phone");
+  const phoneTitle = document.getElementById("phone-title");
+  const phoneChips = document.getElementById("phone-chips");
+  const phoneMedia = document.getElementById("phone-media");
+  const phoneDots = document.getElementById("phone-dots");
+
+  let active = 0;
+  let autoplay = null;
+  let stageVisible = true;
+  let firstRender = true;
+
+  // Create one dot for every slide
+  slides.forEach(function (slide, i) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "phone-dot";
+    dot.setAttribute("aria-label", "Show project " + (i + 1));
+    dot.addEventListener("click", function () {
+      goTo(i);
+      startAutoplay();
+    });
+    phoneDots.appendChild(dot);
+  });
+
+  const dots = Array.from(phoneDots.children);
+
+  // Put the selected slide's title, tags and picture inside the phone
+  function fillPhone() {
+    const slide = slides[active];
+
+    phoneTitle.textContent = slide.dataset.title;
+
+    phoneChips.innerHTML = "";
+    slide.dataset.tags.split(",").forEach(function (tag) {
+      const chip = document.createElement("span");
+      chip.className = "phone-chip";
+      chip.textContent = tag.trim();
+      phoneChips.appendChild(chip);
+    });
+
+    // Honest label so nobody mistakes this for real work
+    const flag = document.createElement("span");
+    flag.className = "phone-chip chip-flag";
+    flag.textContent = "Placeholder";
+    phoneChips.appendChild(flag);
+
+    phoneMedia.innerHTML = "";
+    phoneMedia.appendChild(slide.querySelector(".media").cloneNode(true));
+
+    dots.forEach(function (dot, i) {
+      dot.classList.toggle("active", i === active);
+    });
+  }
+
+  // Place every card around the phone
+  function render() {
+    const total = slides.length;
+
+    slides.forEach(function (slide, i) {
+      // Shortest distance from the selected slide (so the ring loops)
+      let offset = i - active;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+
+      const abs = Math.abs(offset);
+
+      slide.style.setProperty("--o", offset);
+      slide.style.setProperty("--abs", abs);
+      slide.style.setProperty("--blur", (abs >= 2 ? (abs - 1) * 2.5 : 0) + "px");
+      slide.style.setProperty("--z", 10 - abs);
+      slide.style.setProperty("--op", abs === 0 ? 0 : abs === 1 ? 1 : 0.7);
+      slide.classList.toggle("is-active", abs === 0);
+    });
+
+    // Fade the phone content out, swap it, fade back in
+    if (firstRender || reduceMotion) {
+      fillPhone();
+      firstRender = false;
+    } else {
+      phone.classList.add("swap");
+      setTimeout(function () {
+        fillPhone();
+        phone.classList.remove("swap");
+      }, 170);
+    }
+  }
+
+  function goTo(index) {
+    active = (index + slides.length) % slides.length;
+    render();
+  }
+
+  // Auto-advance every 5 seconds (not for visitors who prefer no motion)
+  function stopAutoplay() {
+    clearInterval(autoplay);
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (reduceMotion) return;
+    autoplay = setInterval(function () {
+      if (stageVisible && !document.hidden) {
+        goTo(active + 1);
+      }
+    }, 5000);
+  }
+
+  // Arrow buttons
+  prevBtn.addEventListener("click", function () {
+    goTo(active - 1);
+    startAutoplay();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    goTo(active + 1);
+    startAutoplay();
+  });
+
+  // Keyboard arrows
+  stage.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") {
+      goTo(active - 1);
+      startAutoplay();
+    } else if (event.key === "ArrowRight") {
+      goTo(active + 1);
+      startAutoplay();
+    }
+  });
+
+  // Swipe on touch screens (and drag with a mouse)
+  let startX = null;
+  let moved = false;
+
+  stage.addEventListener("pointerdown", function (event) {
+    startX = event.clientX;
+    moved = false;
+  });
+
+  stage.addEventListener("pointermove", function (event) {
+    if (startX !== null && Math.abs(event.clientX - startX) > 10) {
+      moved = true;
+    }
+  });
+
+  stage.addEventListener("pointerup", function (event) {
+    if (startX === null) return;
+    const distance = event.clientX - startX;
+    startX = null;
+
+    if (Math.abs(distance) > 45) {
+      goTo(distance < 0 ? active + 1 : active - 1);
+      startAutoplay();
+    }
+  });
+
+  stage.addEventListener("pointercancel", function () {
+    startX = null;
+  });
+
+  // Click a side card to bring it to the centre
+  slides.forEach(function (slide, i) {
+    slide.addEventListener("click", function () {
+      if (!moved) {
+        goTo(i);
+        startAutoplay();
+      }
+    });
+  });
+
+  // Pause while the visitor is hovering or using the carousel
+  stage.addEventListener("mouseenter", stopAutoplay);
+  stage.addEventListener("mouseleave", startAutoplay);
+  stage.addEventListener("focusin", stopAutoplay);
+  stage.addEventListener("focusout", startAutoplay);
+
+  // Only auto-advance while the carousel is on screen
+  new IntersectionObserver(function (entries) {
+    stageVisible = entries[0].isIntersecting;
+  }).observe(stage);
+
+  render();
+  startAutoplay();
+}
+
+// ---------- SCROLL REVEAL (fade elements in as they appear) ----------
+if (!reduceMotion && "IntersectionObserver" in window) {
+
+  // Everything in this list fades up when it scrolls into view
+  const revealSelectors = [
+    ".page-header .container > *",
+    ".section > .container > .section-tag",
+    ".section > .container > .section-title",
+    ".section > .container > .section-subtitle",
+    ".section > .container > .section-actions",
+    ".cta .container > *",
+    ".service-row",
+    ".process-step",
+    ".work-card",
+    ".about-why",
+    ".about-card",
+    ".info-card",
+    ".contact-form",
+    ".legal-content",
+    ".stage",
+    ".footer-grid > *"
+  ];
+
+  const revealTargets = new Set();
+  revealSelectors.forEach(function (selector) {
+    document.querySelectorAll(selector).forEach(function (element) {
+      revealTargets.add(element);
+    });
+  });
+
+  // Show one element. "instant" is for elements already scrolled past.
+  function showElement(element, delay, instant) {
+    if (instant) {
+      element.style.transition = "none";
+    } else {
+      element.style.transitionDelay = delay + "ms";
+    }
+
+    element.classList.add("in");
+
+    // Afterwards, remove our classes so normal hover effects work again
+    setTimeout(function () {
+      element.classList.remove("reveal", "in");
+      element.style.transition = "";
+      element.style.transitionDelay = "";
+    }, instant ? 60 : 1000 + delay);
+  }
+
+  const revealObserver = new IntersectionObserver(function (entries) {
+    let order = 0; // items appearing together arrive one after another
+
+    entries.forEach(function (entry) {
+      const element = entry.target;
+
+      if (entry.isIntersecting) {
+        showElement(element, order * 90, false);
+        order++;
+        revealObserver.unobserve(element);
+      } else if (entry.boundingClientRect.top < 0) {
+        // Already above the screen (for example after jumping to #security)
+        showElement(element, 0, true);
+        revealObserver.unobserve(element);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  revealTargets.forEach(function (element) {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+  });
+}
+
+// ---------- CONTACT FORM -> WHATSAPP (Contact page only) ----------
 // Albertech WhatsApp number (Kenya code 254, without the leading 0)
 const WHATSAPP_NUMBER = "254795885916";
 
 const form = document.getElementById("contact-form");
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault(); // stop the page from reloading
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault(); // stop the page from reloading
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value.trim();
 
-  const text =
-    "Hello Albertech,\n\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "Service: " + service + "\n\n" +
-    message;
+    const text =
+      "Hello Albertech,\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Service: " + service + "\n\n" +
+      message;
 
-  const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 
-  window.open(url, "_blank");
-  form.reset();
-});
+    window.open(url, "_blank");
+    form.reset();
+  });
+}
 
 // ---------- FOOTER YEAR ----------
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}

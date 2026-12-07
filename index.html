@@ -12,7 +12,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Link preview (WhatsApp, Facebook, LinkedIn) -->
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Albertech">
   <meta property="og:locale" content="en_KE">
@@ -23,12 +23,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Albertech logo with the tagline Engineered for Tomorrow">
-
-  <!-- Link preview (X / Twitter) -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Albertech - Engineered for Tomorrow">
-  <meta name="twitter:description" content="Software development, IT infrastructure, networking and cybersecurity solutions from Thika, Kenya.">
-  <meta name="twitter:image" content="https://www.albertech.co.ke/images/og-image.jpg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +37,7 @@
   <!-- NAVIGATION BAR -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">
+      <a href="index.html" class="logo">
         <img src="images/logo.png" alt="Albertech logo" class="logo-icon" width="460" height="409">
         <span class="logo-text">ALBERTECH</span>
       </a>
@@ -55,10 +50,11 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="btn">Contact Us</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn">Contact Us</a>
       </nav>
     </div>
   </header>
@@ -83,8 +79,8 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="#contact" class="btn">Get Started</a>
-          <a href="#services" class="btn-outline">Our Services</a>
+          <a href="contact.html" class="btn">Get Started</a>
+          <a href="services.html" class="btn-outline">Our Services</a>
         </div>
 
         <!-- Services strip -->
@@ -115,10 +111,26 @@
       </div>
     </section>
 
-    <!-- SERVICES SECTION -->
-    <section id="services" class="section">
+    <!-- INTRO SECTION -->
+    <section class="section">
       <div class="container">
-        <p class="section-tag">01 &mdash; SERVICES</p>
+        <p class="section-tag">01 &mdash; ABOUT</p>
+        <h2 class="section-title">Solving real business problems with technology.</h2>
+        <p class="section-subtitle tight">
+          Albertech is a Kenyan technology company that brings together
+          software, infrastructure and security. We build and look after the
+          systems your business depends on.
+        </p>
+        <div class="section-actions">
+          <a href="about.html" class="btn-outline">More About Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <p class="section-tag">02 &mdash; SERVICES</p>
         <h2 class="section-title">Technology that keeps your business moving.</h2>
         <p class="section-subtitle">
           End-to-end solutions that help your business run smarter,
@@ -136,11 +148,7 @@
                 built around the way your company works.
               </p>
             </div>
-            <ul class="service-details">
-              <li>Websites and web apps</li>
-              <li>Mobile apps</li>
-              <li>Custom business systems</li>
-            </ul>
+            <a href="services.html#software" class="row-link">Learn more &rarr;</a>
           </article>
 
           <article class="service-row">
@@ -152,11 +160,7 @@
                 installed to keep your business running reliably.
               </p>
             </div>
-            <ul class="service-details">
-              <li>Servers and cloud setup</li>
-              <li>Backups and recovery</li>
-              <li>Hardware planning and installation</li>
-            </ul>
+            <a href="services.html#infrastructure" class="row-link">Learn more &rarr;</a>
           </article>
 
           <article class="service-row">
@@ -168,11 +172,7 @@
                 maintenance for fast, stable connectivity.
               </p>
             </div>
-            <ul class="service-details">
-              <li>Office network design</li>
-              <li>Wi-Fi installation</li>
-              <li>Monitoring and maintenance</li>
-            </ul>
+            <a href="services.html#networking" class="row-link">Learn more &rarr;</a>
           </article>
 
           <article class="service-row">
@@ -184,160 +184,25 @@
                 technical support when you need it.
               </p>
             </div>
-            <ul class="service-details">
-              <li>Security audits and hardening</li>
-              <li>Threat protection</li>
-              <li>Responsive technical support</li>
-            </ul>
+            <a href="services.html#security" class="row-link">Learn more &rarr;</a>
           </article>
 
         </div>
-      </div>
-    </section>
 
-    <!-- PROCESS SECTION -->
-    <section id="process" class="section">
-      <div class="container">
-        <p class="section-tag">02 &mdash; HOW WE WORK</p>
-        <h2 class="section-title">From first question to a system that runs.</h2>
-        <p class="section-subtitle">
-          The same five steps for every project, big or small.
-        </p>
-
-        <div class="process-grid">
-
-          <div class="process-step">
-            <span class="process-number">01</span>
-            <h3>Discover</h3>
-            <p>We listen first: your goals, your team and what is slowing you down.</p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-number">02</span>
-            <h3>Design</h3>
-            <p>We plan the solution, the systems and the security before building.</p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-number">03</span>
-            <h3>Build</h3>
-            <p>We deliver in short stages that you can review and test.</p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-number">04</span>
-            <h3>Launch</h3>
-            <p>We roll out carefully and train your team to use it.</p>
-          </div>
-
-          <div class="process-step">
-            <span class="process-number">05</span>
-            <h3>Support</h3>
-            <p>We stay on after launch to keep everything running.</p>
-          </div>
-
+        <div class="section-actions">
+          <a href="services.html" class="btn-outline">All Services</a>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section">
+    <!-- CALL TO ACTION -->
+    <section class="cta">
       <div class="container">
-        <p class="section-tag">03 &mdash; ABOUT</p>
-        <h2 class="section-title">Solving real business problems with technology.</h2>
-        <p class="section-subtitle">
-          Albertech is a Kenyan technology company that brings together
-          software, infrastructure and security.
-        </p>
-
-        <div class="about-layout">
-
-          <!-- Left: why choose us -->
-          <div class="about-why">
-            <h3>Why Choose Albertech</h3>
-            <ul class="why-list">
-              <li><strong>Built around you.</strong> Every solution starts with understanding your business.</li>
-              <li><strong>Secure by design.</strong> Security is part of everything we build, not an add-on.</li>
-              <li><strong>One team, many skills.</strong> Software, networks and infrastructure under one roof.</li>
-              <li><strong>Local and reachable.</strong> Based in Kenya, close to the businesses we serve.</li>
-            </ul>
-          </div>
-
-          <!-- Right: mission, vision, values -->
-          <div class="about-cards">
-            <div class="about-card">
-              <h4>Our Mission</h4>
-              <p>Solve. Build. Lead.</p>
-            </div>
-            <div class="about-card">
-              <h4>Our Vision</h4>
-              <p>Engineered for Tomorrow. We build solutions that power the future.</p>
-            </div>
-            <div class="about-card">
-              <h4>Our Values</h4>
-              <p>Innovation &bull; Integrity &bull; Excellence</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section">
-      <div class="container">
-        <p class="section-tag">04 &mdash; CONTACT</p>
-        <h2 class="section-title">Tell us what you need.</h2>
-        <p class="section-subtitle">
-          Send us a message and we will get back to you quickly.
-        </p>
-
-        <div class="contact-layout">
-
-          <!-- Left: contact info -->
-          <div class="contact-info">
-            <a href="tel:+254795885916" class="info-card">
-              <small>CALL US</small>
-              <strong>0795885916</strong>
-            </a>
-            <a href="https://wa.me/254795885916" target="_blank" rel="noopener" class="info-card">
-              <small>WHATSAPP</small>
-              <strong>Chat with us on WhatsApp</strong>
-            </a>
-            <div class="info-card">
-              <small>WEBSITE</small>
-              <strong>www.albertech.co.ke</strong>
-            </div>
-            <div class="info-card">
-              <small>LOCATION</small>
-              <strong>Thika, Kenya</strong>
-            </div>
-          </div>
-
-          <!-- Right: form -->
-          <form id="contact-form" class="contact-form">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="e.g. John Kamau" required>
-
-            <label for="phone">Your Phone Number</label>
-            <input type="tel" id="phone" placeholder="e.g. 0712345678" required>
-
-            <label for="service">Service You Need</label>
-            <select id="service" required>
-              <option value="" disabled selected>Select a service</option>
-              <option>Software Development</option>
-              <option>IT Infrastructure Solutions</option>
-              <option>Networking Solutions</option>
-              <option>Cybersecurity &amp; Support</option>
-              <option>Other</option>
-            </select>
-
-            <label for="message">Message</label>
-            <textarea id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
-
-            <button type="submit" class="btn btn-block">Send via WhatsApp</button>
-          </form>
-
+        <p class="section-tag">LET'S TALK</p>
+        <h2 class="section-title">Let's engineer what comes next.</h2>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn">Let's Talk</a>
+          <a href="services.html" class="btn-outline">Our Services</a>
         </div>
       </div>
     </section>
@@ -354,22 +219,31 @@
           <span>ALBERTECH</span>
         </div>
         <p>Engineered for Tomorrow</p>
+        <p class="footer-location">Thika, Kenya</p>
       </div>
 
       <div class="footer-links">
-        <h4>Quick Links</h4>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <h4>Company</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </div>
 
       <div class="footer-links">
         <h4>Services</h4>
-        <a href="#services">Software Development</a>
-        <a href="#services">IT Infrastructure</a>
-        <a href="#services">Networking</a>
-        <a href="#services">Cybersecurity &amp; Support</a>
+        <a href="services.html#software">Software Development</a>
+        <a href="services.html#infrastructure">IT Infrastructure</a>
+        <a href="services.html#networking">Networking</a>
+        <a href="services.html#security">Cybersecurity &amp; Support</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <a href="tel:+254795885916">0795885916</a>
+        <a href="https://wa.me/254795885916" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="privacy.html">Privacy Policy</a>
       </div>
 
     </div>

@@ -121,7 +121,8 @@ a {
   transition: color 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--gold);
 }
 
@@ -396,6 +397,22 @@ button.btn {
   }
 }
 
+/* ---------- PAGE HEADER (top of inner pages) ---------- */
+.page-header {
+  padding: 170px 0 70px;
+  background: linear-gradient(rgba(11, 26, 20, 0.15), rgba(11, 26, 20, 0.4));
+  text-align: left;
+}
+
+.page-header .section-title {
+  max-width: 900px;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+}
+
+.page-header .section-subtitle {
+  margin-bottom: 0;
+}
+
 /* ---------- SECTIONS (shared) ---------- */
 .section {
   padding: 110px 0;
@@ -437,6 +454,18 @@ button.btn {
   margin: 0 0 60px;
 }
 
+.section-subtitle.tight {
+  margin-bottom: 30px;
+}
+
+.section-actions {
+  margin-top: 40px;
+}
+
+.section-subtitle.tight + .section-actions {
+  margin-top: 0;
+}
+
 /* ---------- SERVICES (numbered rows) ---------- */
 .service-list {
   border-top: 1px solid rgba(201, 169, 97, 0.3);
@@ -449,6 +478,7 @@ button.btn {
   padding: 34px 0;
   border-bottom: 1px solid rgba(201, 169, 97, 0.3);
   transition: background 0.3s;
+  scroll-margin-top: 90px;
 }
 
 .service-row:hover {
@@ -495,6 +525,469 @@ button.btn {
   position: absolute;
   left: 0;
   color: var(--gold);
+}
+
+/* "Learn more" link on the Home page service rows */
+.row-link {
+  align-self: center;
+  justify-self: start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: color 0.3s;
+}
+
+.row-link:hover {
+  color: var(--gold-light);
+}
+
+/* ---------- WORK SHOWCASE (phone carousel) ---------- */
+.showcase {
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.showcase .section-subtitle {
+  margin-bottom: 0;
+}
+
+.stage {
+  /* Distance between slides. Smaller on phones (see the 800px block). */
+  --gap: 300px;
+  position: relative;
+  height: 720px;
+  margin-top: 30px;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:focus-visible {
+  outline: 1px dashed var(--gold);
+  outline-offset: -6px;
+}
+
+/* The ring of cards (3D) */
+.slides {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+}
+
+.slide {
+  /* These five values are set by script.js for every slide */
+  --o: 0;
+  --abs: 0;
+  --blur: 0px;
+  --z: 1;
+  --op: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 400px;
+  margin: -200px 0 0 -150px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: var(--z);
+  opacity: var(--op);
+  filter: blur(var(--blur));
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  transform:
+    translateX(calc(var(--o) * var(--gap)))
+    rotateY(calc(var(--o) * -20deg))
+    scale(calc(1 - var(--abs) * 0.1));
+  transition:
+    transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1),
+    filter 0.7s ease,
+    opacity 0.7s ease;
+}
+
+/* The selected card is shown inside the phone instead */
+.slide.is-active {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Placeholder picture (replace with a real <img> later) */
+.media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  background-color: #14281f;
+}
+
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.03) 12px,
+    rgba(255, 255, 255, 0.07) 12px,
+    rgba(255, 255, 255, 0.07) 24px
+  );
+}
+
+.media-num,
+.media-label {
+  position: relative;
+}
+
+.media-num {
+  font-family: var(--serif);
+  font-size: 4.2rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.media-label {
+  margin-top: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.8;
+}
+
+.m1 { background-image: linear-gradient(150deg, #24493a 0%, #0f241b 100%); }
+.m2 { background-image: linear-gradient(150deg, #1b3a3a 0%, #0c1f1f 100%); }
+.m3 { background-image: linear-gradient(150deg, #4d4120 0%, #1c1a0e 100%); }
+.m4 { background-image: linear-gradient(150deg, #432028 0%, #1a0d11 100%); }
+.m5 { background-image: linear-gradient(150deg, #2d3a2a 0%, #121a12 100%); }
+
+/* The phone */
+.phone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 330px;
+  height: 650px;
+  margin: -325px 0 0 -165px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  border: 11px solid #050a07;
+  border-radius: 48px;
+  background: #10231b;
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 97, 0.5),
+    0 40px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 22px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.phone-notch {
+  width: 88px;
+  height: 24px;
+  border-radius: 20px;
+  background: #000;
+}
+
+.phone-battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid var(--cream);
+  border-radius: 3px;
+}
+
+.phone-battery::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 1px;
+  background: var(--cream);
+}
+
+.phone-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 14px 10px;
+}
+
+.phone-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.phone-circle img {
+  width: 20px;
+  height: auto;
+}
+
+.phone-title {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+.phone-chips {
+  display: flex;
+  gap: 6px;
+  padding: 0 14px 12px;
+  overflow: hidden;
+}
+
+.phone-chip {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  border-radius: 50px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.phone-chip.chip-flag {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.phone-media {
+  flex: 1;
+  margin: 0 12px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.phone-title,
+.phone-chips,
+.phone-media {
+  transition: opacity 0.18s ease;
+}
+
+.phone.swap .phone-title,
+.phone.swap .phone-chips,
+.phone.swap .phone-media {
+  opacity: 0;
+}
+
+.phone-cta {
+  align-self: center;
+  margin: 14px 0 6px;
+  padding: 9px 24px;
+  border: 1px solid rgba(201, 169, 97, 0.6);
+  border-radius: 50px;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--cream);
+  transition: background 0.3s;
+}
+
+.phone-cta:hover {
+  background: rgba(201, 169, 97, 0.15);
+}
+
+.phone-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0 16px;
+}
+
+.phone-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(243, 234, 216, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.phone-dot.active {
+  width: 20px;
+  border-radius: 8px;
+  background: var(--gold);
+}
+
+/* Round arrow buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--bg);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.carousel-btn:hover {
+  background: var(--gold-light);
+  transform: scale(1.06);
+}
+
+.carousel-btn.prev {
+  left: 3%;
+}
+
+.carousel-btn.next {
+  right: 3%;
+}
+
+/* No sliding animation for visitors who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .phone-title,
+  .phone-chips,
+  .phone-media,
+  .phone-dot {
+    transition: none;
+  }
+}
+
+/* ---------- WORK (numbered case-study cards) ---------- */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 30px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Striped box that stands in for a project image */
+.work-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 18px;
+  border: 1px dashed rgba(201, 169, 97, 0.45);
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(201, 169, 97, 0.05) 0,
+    rgba(201, 169, 97, 0.05) 12px,
+    rgba(201, 169, 97, 0.1) 12px,
+    rgba(201, 169, 97, 0.1) 24px
+  );
+  transition: border-color 0.3s;
+}
+
+.work-image span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.work-card:hover .work-image {
+  border-color: var(--gold);
+}
+
+.work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.work-number {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.badge-placeholder {
+  padding: 3px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.work-card h3 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.work-card p {
+  font-size: 0.92rem;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 14px 0;
+}
+
+.work-tags li {
+  padding: 3px 12px;
+  border: 1px solid rgba(201, 169, 97, 0.35);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.work-card .work-soon {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--gold-light);
+  opacity: 0.8;
 }
 
 /* ---------- PROCESS ---------- */
@@ -605,6 +1098,36 @@ button.btn {
   color: var(--cream);
 }
 
+/* ---------- CALL TO ACTION BAND ---------- */
+.cta {
+  padding: 110px 0;
+  background: rgba(8, 18, 14, 0.92);
+  border-top: 1px solid rgba(201, 169, 97, 0.18);
+  text-align: center;
+}
+
+.cta .section-tag {
+  justify-content: center;
+}
+
+.cta .section-tag::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.cta .section-title {
+  max-width: 800px;
+  margin: 0 auto 34px;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
 /* ---------- CONTACT ---------- */
 .contact-layout {
   display: grid;
@@ -694,6 +1217,37 @@ a.info-card:hover {
   color: var(--cream);
 }
 
+/* ---------- LEGAL PAGES (Privacy) ---------- */
+.legal-content {
+  max-width: 760px;
+}
+
+.legal-content h2 {
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin: 40px 0 10px;
+}
+
+.legal-content h2:first-child {
+  margin-top: 0;
+}
+
+.legal-content p {
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.legal-content ul {
+  margin: 0 0 14px 20px;
+}
+
+.legal-content li {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
 /* ---------- FOOTER ---------- */
 .footer {
   background: rgba(8, 18, 14, 0.96);
@@ -703,7 +1257,7 @@ a.info-card:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 40px;
   padding-bottom: 40px;
 }
@@ -733,6 +1287,15 @@ a.info-card:hover {
   font-size: 1.15rem;
   font-style: italic;
   color: var(--gold-light);
+}
+
+.footer-brand .footer-location {
+  margin-top: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-style: normal;
+  letter-spacing: 1px;
+  color: var(--text);
 }
 
 .footer-links h4 {
@@ -832,13 +1395,58 @@ a.info-card:hover {
     border-bottom: none;
   }
 
-  /* Sections */
-  .section {
+  /* Page header and sections */
+  .page-header {
+    padding: 125px 0 45px;
+  }
+
+  .section,
+  .cta {
     padding: 70px 0;
+  }
+
+  .showcase {
+    padding-bottom: 50px;
   }
 
   .section-subtitle {
     margin-bottom: 40px;
+  }
+
+  .section-subtitle.tight {
+    margin-bottom: 26px;
+  }
+
+  /* Showcase carousel: smaller phone and cards */
+  .stage {
+    --gap: 190px;
+    height: 640px;
+  }
+
+  .slide {
+    width: 230px;
+    height: 320px;
+    margin: -160px 0 0 -115px;
+  }
+
+  .phone {
+    width: 290px;
+    height: 580px;
+    margin: -290px 0 0 -145px;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+  }
+
+  .carousel-btn.prev {
+    left: 6px;
+  }
+
+  .carousel-btn.next {
+    right: 6px;
   }
 
   /* Service rows: number + text, details underneath */
@@ -848,8 +1456,14 @@ a.info-card:hover {
     padding: 28px 0;
   }
 
-  .service-details {
+  .service-details,
+  .row-link {
     grid-column: 2;
+  }
+
+  /* Work cards in one column */
+  .work-grid {
+    grid-template-columns: 1fr;
   }
 
   /* Process steps in 2 columns */
@@ -860,6 +1474,10 @@ a.info-card:hover {
   .about-layout,
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .cta-buttons {
+    flex-wrap: wrap;
   }
 
   /* Footer */
@@ -909,7 +1527,8 @@ a.info-card:hover {
     grid-template-columns: 1fr;
   }
 
-  .service-details {
+  .service-details,
+  .row-link {
     grid-column: auto;
   }
 
@@ -924,4 +1543,50 @@ a.info-card:hover {
   .footer-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================
+   SCROLL ANIMATIONS
+   (keep this block at the very bottom of the file)
+   ========================================================= */
+
+/* Hero: items rise into place one after another when the page loads */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner > * {
+    animation: rise 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  .hero-inner > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-inner > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-inner > :nth-child(4) { animation-delay: 0.3s; }
+  .hero-inner > :nth-child(5) { animation-delay: 0.4s; }
+  .hero-inner > :nth-child(6) { animation-delay: 0.5s; }
+  .hero-inner > :nth-child(7) { animation-delay: 0.6s; }
+  .hero-inner > :nth-child(8) { animation-delay: 0.7s; }
+}
+
+/* Everything else: script.js adds .reveal, then .in when it scrolls into view.
+   Without JavaScript nothing is hidden. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
 }
