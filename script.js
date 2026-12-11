@@ -499,6 +499,141 @@ if (footerBottom) {
   });
 }
 
+// ---------- BACKGROUND MUSIC (Sound button on every page) ----------
+(function () {
+  const MUSIC_FILE = "audio/beat1.mp3"; // your track goes here
+  const MUSIC_VOLUME = 0.35;                 // 0 = silent, 1 = full volume
+  const STATE_KEY = "albertech-music";       // remembers on/off while browsing
+  const TIME_KEY = "albertech-music-time";   // remembers where the song was
+
+  const music = new Audio(MUSIC_FILE);
+  music.loop = true;
+  music.preload = "none"; // nothing is downloaded until someone taps Sound
+  music.volume = 0;
+
+  // Build the button
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sound-toggle";
+  button.setAttribute("aria-pressed", "false");
+  button.setAttribute("aria-label", "Turn background music on");
+  button.innerHTML =
+    '<span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+    '<span class="sound-label">Sound off</span>';
+  document.body.appendChild(button);
+
+  const label = button.querySelector(".sound-label");
+  let fadeTimer = null;
+  let pausedByTab = false;
+
+  // Update the look of the button
+  function showState(isOn) {
+    button.classList.toggle("playing", isOn);
+    button.setAttribute("aria-pressed", isOn ? "true" : "false");
+    button.setAttribute(
+      "aria-label",
+      isOn ? "Turn background music off" : "Turn background music on"
+    );
+    label.textContent = isOn ? "Sound on" : "Sound off";
+  }
+
+  // Smoothly change the volume
+  function fadeTo(target, duration, done) {
+    clearInterval(fadeTimer);
+    const steps = 20;
+    const start = music.volume;
+    let step = 0;
+
+    fadeTimer = setInterval(function () {
+      step++;
+      const volume = start + (target - start) * (step / steps);
+      music.volume = Math.min(1, Math.max(0, volume));
+
+      if (step >= steps) {
+        clearInterval(fadeTimer);
+        if (done) done();
+      }
+    }, duration / steps);
+  }
+
+  function turnOn() {
+    clearInterval(fadeTimer);
+    music.volume = 0;
+
+    const attempt = music.play();
+    if (attempt !== undefined) {
+      attempt
+        .then(function () {
+          showState(true);
+          sessionStorage.setItem(STATE_KEY, "on");
+          fadeTo(MUSIC_VOLUME, 1200);
+        })
+        .catch(function () {
+          // The browser blocked it (it needs a tap first) or the file is missing
+          showState(false);
+        });
+    }
+  }
+
+  function turnOff() {
+    showState(false);
+    sessionStorage.setItem(STATE_KEY, "off");
+    fadeTo(0, 400, function () {
+      music.pause();
+    });
+  }
+
+  button.addEventListener("click", function () {
+    if (button.classList.contains("playing")) {
+      turnOff();
+    } else {
+      turnOn();
+    }
+  });
+
+  // If the music file is missing, say so instead of failing silently
+  music.addEventListener("error", function () {
+    button.disabled = true;
+    button.classList.remove("playing");
+    label.textContent = "No audio";
+    console.warn("Background music file not found: " + MUSIC_FILE);
+  });
+
+  // Keep the music going when the visitor moves to another page
+  if (sessionStorage.getItem(STATE_KEY) === "on") {
+    const savedTime = parseFloat(sessionStorage.getItem(TIME_KEY)) || 0;
+    music.preload = "auto";
+
+    music.addEventListener("loadedmetadata", function () {
+      if (savedTime > 0 && savedTime < music.duration) {
+        music.currentTime = savedTime;
+      }
+    }, { once: true });
+
+    turnOn();
+  }
+
+  // Remember where the song was when leaving a page
+  window.addEventListener("pagehide", function () {
+    if (!music.paused) {
+      sessionStorage.setItem(TIME_KEY, String(music.currentTime));
+    }
+  });
+
+  // Pause while the tab is in the background, resume when it comes back
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (!music.paused) {
+        pausedByTab = true;
+        music.pause();
+      }
+    } else if (pausedByTab) {
+      pausedByTab = false;
+      music.play().catch(function () {});
+    }
+  });
+})();
+
 // ---------- FOOTER YEAR ----------
 const yearElement = document.getElementById("year");
 
