@@ -217,12 +217,6 @@ if (stage) {
       phoneChips.appendChild(chip);
     });
 
-    // Honest label so nobody mistakes this for real work
-    const flag = document.createElement("span");
-    flag.className = "phone-chip chip-flag";
-    flag.textContent = "Placeholder";
-    phoneChips.appendChild(flag);
-
     phoneMedia.innerHTML = "";
     phoneMedia.appendChild(slide.querySelector(".media").cloneNode(true));
 
@@ -501,7 +495,7 @@ if (footerBottom) {
 
 // ---------- BACKGROUND MUSIC (Sound button on every page) ----------
 (function () {
-  const MUSIC_FILE = "audio/beat1.mp3"; // your track goes here
+  const MUSIC_FILE = "audio/background.mp3"; // your track goes here
   const MUSIC_VOLUME = 0.35;                 // 0 = silent, 1 = full volume
   const STATE_KEY = "albertech-music";       // remembers on/off while browsing
   const TIME_KEY = "albertech-music-time";   // remembers where the song was
