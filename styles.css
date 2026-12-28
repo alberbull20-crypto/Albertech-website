@@ -225,56 +225,90 @@ button.btn {
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 880px;
 }
 
 .hero-logo {
-  width: 210px;
+  width: 96px;
   height: auto;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   filter: drop-shadow(0 0 14px rgba(201, 169, 97, 0.15));
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
 }
 
 .hero h1 {
   font-family: var(--serif);
-  font-size: 4.2rem;
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
   font-weight: 600;
-  letter-spacing: 12px;
-  color: var(--cream);
   line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 22px;
 }
 
-.hero-slogan {
-  font-family: var(--serif);
-  font-size: 1.9rem;
+.hero h1 span {
+  display: block;
   font-style: italic;
   font-weight: 500;
   color: var(--gold-light);
-  margin: 8px 0 20px;
 }
 
 .hero-text {
-  font-size: 1rem;
-  max-width: 600px;
-  margin: 0 auto 32px;
+  font-size: 1.02rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
 }
 
 .hero-buttons {
   display: flex;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 45px;
+  margin-bottom: 30px;
 }
 
-/* Services strip */
+/* Three short reasons to choose us */
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  list-style: none;
+  margin-bottom: 38px;
+}
+
+.hero-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--cream);
+}
+
+.hero-points li::before {
+  content: "\25C6";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  font-size: 0.55rem;
+  color: var(--gold);
+}
+
+/* Services strip (links) */
 .hero-services {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
 }
 
 .hero-service {
+  display: block;
   padding: 16px 8px;
   border-top: 1px solid var(--gold);
   background: rgba(11, 26, 20, 0.6);
@@ -466,7 +500,75 @@ button.btn {
   margin-top: 0;
 }
 
-/* ---------- SERVICES (numbered rows) ---------- */
+/* ---------- PROBLEM CARDS (Home: "Which of these sounds like you?") ---------- */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.problem-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 26px 22px;
+  background: var(--panel);
+  border: 1px solid rgba(201, 169, 97, 0.22);
+  border-top: 2px solid var(--gold);
+  border-radius: 2px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.problem-card:hover {
+  border-color: rgba(201, 169, 97, 0.6);
+  transform: translateY(-4px);
+}
+
+.problem-card h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cream);
+}
+
+.problem-card span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- REMOTE WORKING (Home: "Work with us from anywhere") ---------- */
+.remote-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.remote-text {
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.remote-note {
+  padding-left: 16px;
+  border-left: 2px solid var(--gold);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.remote-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+/* ---------- SERVICES (numbered rows on Home) ---------- */
 .service-list {
   border-top: 1px solid rgba(201, 169, 97, 0.3);
 }
@@ -541,6 +643,134 @@ button.btn {
 
 .row-link:hover {
   color: var(--gold-light);
+}
+
+/* ---------- SERVICE FEATURES (Services page: photo + plain explanation) ---------- */
+.service-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.3);
+  scroll-margin-top: 90px;
+}
+
+.feature-list > .service-feature:first-child {
+  padding-top: 0;
+}
+
+.feature-list > .service-feature:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Every second block has the photo on the right */
+.service-feature.reverse .feature-image {
+  order: 2;
+}
+
+.feature-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(201, 169, 97, 0.25);
+  border-radius: 2px;
+  background: #14281f;
+}
+
+.feature-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 18, 14, 0.8) 0%, transparent 55%);
+}
+
+.feature-number {
+  position: absolute;
+  left: 22px;
+  bottom: 14px;
+  z-index: 2;
+  font-family: var(--serif);
+  font-size: 3.2rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.feature-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.feature-body h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 8px 0 14px;
+}
+
+.feature-lead {
+  font-size: 1.02rem;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+.feature-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 22px;
+}
+
+.feature-columns h4 {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.feature-columns p,
+.feature-columns li {
+  font-size: 0.9rem;
+}
+
+.feature-columns ul {
+  list-style: none;
+}
+
+.feature-columns li {
+  position: relative;
+  padding: 3px 0 3px 20px;
+}
+
+.feature-columns li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.feature-example {
+  margin-bottom: 26px;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold);
+  font-size: 0.88rem;
+  font-style: italic;
 }
 
 /* ---------- WORK SHOWCASE (phone carousel) ---------- */
@@ -1537,21 +1767,22 @@ a.info-card:hover {
   }
 
   .hero-logo {
-    width: 160px;
+    width: 80px;
   }
 
-  .hero h1 {
-    font-size: 2.9rem;
-    letter-spacing: 7px;
-  }
-
-  .hero-slogan {
-    font-size: 1.5rem;
+  .hero-eyebrow {
+    letter-spacing: 3px;
   }
 
   .hero-buttons {
     flex-wrap: wrap;
-    margin-bottom: 35px;
+    margin-bottom: 26px;
+  }
+
+  .hero-points {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
   }
 
   .hero-services {
@@ -1592,6 +1823,33 @@ a.info-card:hover {
 
   .section-subtitle.tight {
     margin-bottom: 26px;
+  }
+
+  /* Problem cards: two columns */
+  .problem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Remote working: text on top, steps underneath */
+  .remote-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Service features: photo on top, text underneath */
+  .service-feature {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 40px 0;
+  }
+
+  .service-feature.reverse .feature-image {
+    order: 0;
+  }
+
+  .feature-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   /* Showcase carousel: smaller phone and cards */
@@ -1708,22 +1966,21 @@ a.info-card:hover {
     height: 34px;
   }
 
-  .hero h1 {
-    font-size: 2.2rem;
-    letter-spacing: 4px;
-  }
-
-  .hero-slogan {
-    font-size: 1.25rem;
-  }
-
   .hero-text {
-    font-size: 0.93rem;
+    font-size: 0.95rem;
   }
 
   .values {
     font-size: 0.68rem;
     letter-spacing: 3px;
+  }
+
+  .problem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-steps {
+    grid-template-columns: 1fr;
   }
 
   /* Service rows: everything in one column */
@@ -1789,6 +2046,7 @@ a.info-card:hover {
   .hero-inner > :nth-child(6) { animation-delay: 0.5s; }
   .hero-inner > :nth-child(7) { animation-delay: 0.6s; }
   .hero-inner > :nth-child(8) { animation-delay: 0.7s; }
+  .hero-inner > :nth-child(9) { animation-delay: 0.8s; }
 }
 
 /* Everything else: script.js adds .reveal, then .in when it scrolls into view.

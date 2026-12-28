@@ -366,7 +366,10 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     ".section > .container > .section-subtitle",
     ".section > .container > .section-actions",
     ".cta .container > *",
+    ".problem-card",
+    ".remote-intro",
     ".service-row",
+    ".service-feature",
     ".process-step",
     ".work-card",
     ".faq-side",
@@ -458,6 +461,24 @@ if (form) {
   });
 }
 
+// Pre-select the service when someone arrives from a "Talk About..." button
+const serviceSelect = document.getElementById("service");
+
+if (serviceSelect) {
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+
+  const serviceNames = {
+    software: "Software Development",
+    infrastructure: "IT Infrastructure Solutions",
+    networking: "Networking Solutions",
+    security: "Cybersecurity & Support"
+  };
+
+  if (requestedService && serviceNames[requestedService]) {
+    serviceSelect.value = serviceNames[requestedService];
+  }
+}
+
 // ---------- FOOTER EXTRAS (live Thika time + back to top, every page) ----------
 const footerBottom = document.querySelector(".footer-bottom");
 
@@ -495,7 +516,7 @@ if (footerBottom) {
 
 // ---------- BACKGROUND MUSIC (Sound button on every page) ----------
 (function () {
-  const MUSIC_FILE = "audio/beat1.mp3"; // your track goes here
+  const MUSIC_FILE = "audio/background.mp3"; // your track goes here
   const MUSIC_VOLUME = 0.35;                 // 0 = silent, 1 = full volume
   const STATE_KEY = "albertech-music";       // remembers on/off while browsing
   const TIME_KEY = "albertech-music-time";   // remembers where the song was
